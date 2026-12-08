@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Lab | Goalie Lab Lacrosse</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: white;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+nav {
+    background: black;
+    border-bottom: 1px solid #252525;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav img {
+    width: 130px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: #579bff;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 60px 25px;
+}
+
+.eyebrow {
+    color: #579bff;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+h1, h2 {
+    font-family: 'Barlow Condensed', Impact, sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: 1;
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: 32px;
+    margin-top: 0;
+}
+
+.blue {
+    color: #0055ff;
+}
+
+.description {
+    color: #999;
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.stat {
+    background: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #0055ff;
+    padding: 25px;
+}
+
+.stat label {
+    color: #579bff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 40px;
+    margin-top: 15px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 25px;
+}
+
+.panel {
+    background: #181818;
+    border: 1px solid #292929;
+    padding: 30px;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #bbb;
+    margin: 20px 0 10px;
+}
+
+input {
+    width: 100%;
+    background: #101010;
+    border: 1px solid #333;
+    color: white;
+    padding: 15px;
+    font: inherit;
+}
+
+input:focus {
+    outline: 1px solid #0055ff;
+}
+
+button {
+    background: #0055ff;
+    border: none;
+    color: white;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #347bff;
+}
+
+.submit {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 18px;
+    border-left: 3px solid #0055ff;
+    background: #101010;
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+canvas {
+    width: 100%;
+    height: 270px;
+    display: block;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 18px 12px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+th {
+    color: #579bff;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.delete {
+    background: transparent;
+    color: #ff6666;
+    padding: 8px;
+}
+
+.reset {
+    background: transparent;
+    border: 1px solid #555;
+    color: #aaa;
+    margin-top: 25px;
+}
+
+footer {
+    background: black;
+    text-align: center;
+    color: #777;
+    padding: 30px;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">
+        <img src="images/logo.webp" alt="Goalie Lab Lacrosse">
+    </a>
+    <a href="scratch.html">&larr; BACK TO THE LAB</a>
+</nav>
+
+<main class="container">
+
+    <p class="eyebrow">GOALIE LAB / PERFORMANCE SYSTEM</p>
+
+    <h1>MEASURE YOUR GAME<span class="blue">.</span></h1>
+
+    <p class="description">
+        Track your statistics. Analyze your performance.
+        Build a better version of yourself between the pipes.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <label>SAVE PERCENTAGE</label>
+            <strong id="savePercentage">0%</strong>
+        </div>
+
+        <div class="stat">
+            <label>TOTAL SAVES</label>
+            <strong id="totalSaves">0</strong>
+        </div>
+
+        <div class="stat">
+            <label>GOALS ALLOWED</label>
+            <strong id="totalGoals">0</strong>
+        </div>
+
+        <div class="stat">
+            <label>GAMES LOGGED</label>
+            <strong id="totalGames">0</strong>
+        </div>
+
+    </div>
+
+    <div class="dashboard">
+
+        <div class="panel">
+
+            <h2>Log Performance</h2>
+
+            <form id="gameForm">
+
+                <label for="opponent">OPPONENT / SESSION NAME</label>
+                <input id="opponent" type="text"
+                       placeholder="Enter opponent" maxlength="80" required>
+
+                <label for="gameDate">DATE</label>
+                <input id="gameDate" type="date" required>
+
+                <label for="shots">SHOTS ON GOAL</label>
+                <input id="shots" type="number"
+                       min="1" step="1" placeholder="24" required>
+
+                <label for="saves">SAVES</label>
+                <input id="saves" type="number"
+                       min="0" step="1" placeholder="18" required>
+
+                <button class="submit" type="submit">
+                    ANALYZE PERFORMANCE
+                </button>
+
+            </form>
+
+            <div class="feedback" id="feedback" aria-live="polite">
+                Log your first game to receive performance feedback.
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <p class="eyebrow">ATHLETE ANALYTICS</p>
+            <h2>Performance Trend</h2>
+            <p class="description">
+                Save percentage across your recorded games.
+            </p>
+
+            <canvas id="performanceChart"
+                    aria-label="Game save percentage trend">
+            </canvas>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Game History</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Opponent</th>
+                        <th>Shots</th>
+                        <th>Saves</th>
+                        <th>Goals</th>
+                        <th>Save %</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="gameHistory"></tbody>
+            </table>
+        </div>
+
+        <button class="reset" id="resetButton">
+            RESET ALL STATISTICS
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    &copy; 2026 Goalie Lab Lacrosse |
+    Purposeful Development. Measurable Results.
+</footer>
+
+<script>
+
+const storageKey = "goalieLabGames";
+let games = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) {
+        games = saved;
+    }
+} catch (error) {
+    games = [];
+}
+
+const form = document.getElementById("gameForm");
+const feedback = document.getElementById("feedback");
+
+function setDate() {
+    const now = new Date();
+    const localDate = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    );
+    document.getElementById("gameDate").value =
+        localDate.toISOString().slice(0, 10);
+}
+
+setDate();
+
+function saveGames() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(games));
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const opponent = document.getElementById("opponent").value.trim();
+    const date = document.getElementById("gameDate").value;
+    const shots = Number(document.getElementById("shots").value);
+    const saves = Number(document.getElementById("saves").value);
+
+    if (!opponent || !date ||
+        !Number.isInteger(shots) ||
+        !Number.isInteger(saves) ||
+        shots < 1 || saves < 0 || saves > shots) {
+
+        feedback.textContent =
+            "Enter valid statistics. Saves cannot exceed shots on goal.";
+        return;
+    }
+
+    const percentage = saves / shots * 100;
+
+    games.push({
+        opponent: opponent,
+        date: date,
+        shots: shots,
+        saves: saves,
+        goals: shots - saves,
+        percentage: percentage
+    });
+
+    games.sort((a, b) => a.date.localeCompare(b.date));
+
+    const saved = saveGames();
+    updateDashboard();
+
+    let message = "";
+
+    if (percentage >= 75) {
+        message = "Strong save percentage. Review your film to identify what worked.";
+    } else if (percentage >= 60) {
+        message = "Solid session. Review positioning and shot selection.";
+    } else if (percentage >= 50) {
+        message = "Focus on consistent footwork, angles, and tracking.";
+    } else {
+        message = "Use this session as a learning opportunity. Review film with your coach.";
+    }
+
+    feedback.textContent =
+        "Session save percentage: " + percentage.toFixed(1) +
+        "%. " + message +
+        (saved ? "" : " Browser storage is unavailable.");
+
+    form.reset();
+    setDate();
+
+});
+
+function updateDashboard() {
+
+    let totalShots = 0;
+    let totalSaves = 0;
+    let totalGoals = 0;
+
+    games.forEach(game => {
+        totalShots += game.shots;
+        totalSaves += game.saves;
+        totalGoals += game.goals;
+    });
+
+    const average = totalShots > 0
+        ? totalSaves / totalShots * 100
+        : 0;
+
+    document.getElementById("savePercentage").textContent =
+        average.toFixed(1) + "%";
+
+    document.getElementById("totalSaves").textContent = totalSaves;
+    document.getElementById("totalGoals").textContent = totalGoals;
+    document.getElementById("totalGames").textContent = games.length;
+
+    const history = document.getElementById("gameHistory");
+
+    history.replaceChildren();
+
+    if (games.length === 0) {
+        const row = history.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 7;
+        cell.textContent = "No games recorded yet.";
+    }
+
+    games.forEach((game, index) => {
+
+        const row = history.insertRow();
+
+        const values = [
+            game.date,
+            game.opponent,
+            game.shots,
+            game.saves,
+            game.goals,
+            game.percentage.toFixed(1) + "%"
+        ];
+
+        values.forEach(value => {
+            row.insertCell().textContent = value;
+        });
+
+        const button = document.createElement("button");
+        button.className = "delete";
+        button.textContent = "Delete";
+        button.addEventListener("click", () => deleteGame(index));
+
+        row.insertCell().appendChild(button);
+
+    });
+
+    drawChart();
+
+}
+
+function deleteGame(index) {
+
+    games.splice(index, 1);
+    const saved = saveGames();
+    updateDashboard();
+    feedback.textContent = saved
+        ? "Game removed."
+        : "Game removed for this session only.";
+
+}
+
+document.getElementById("resetButton").addEventListener("click", function() {
+
+    if (confirm("Delete all recorded game statistics?")) {
+        games = [];
+        const saved = saveGames();
+        updateDashboard();
+        feedback.textContent = saved
+            ? "All statistics have been reset."
+            : "Statistics reset for this session only.";
+    }
+
+});
+
+function drawChart() {
+
+    const canvas = document.getElementById("performanceChart");
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.clientWidth;
+    const height = 270;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+
+    ctx.scale(ratio, ratio);
+
+    const left = 45;
+    const right = 20;
+    const top = 25;
+    const bottom = 35;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    ctx.font = "11px Arial";
+
+    for (let value = 0; value <= 100; value += 25) {
+
+        const y = top + chartHeight * (1 - value / 100);
+
+        ctx.strokeStyle = "#333";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(width - right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#999";
+        ctx.fillText(value + "%", 0, y + 4);
+
+    }
+
+    if (games.length === 0) {
+
+        ctx.fillStyle = "#999";
+        ctx.textAlign = "center";
+        ctx.fillText("Log a game to begin tracking.",
+            width / 2, height / 2);
+
+        return;
+    }
+
+    const recentGames = games.slice(-10);
+
+    const points = recentGames.map((game, index) => ({
+
+        x: recentGames.length === 1
+            ? left + chartWidth / 2
+            : left + index * chartWidth / (recentGames.length - 1),
+
+        y: top + chartHeight * (1 - game.percentage / 100)
+
+    }));
+
+    ctx.strokeStyle = "#0055ff";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    points.forEach((point, index) => {
+        if (index === 0) {
+            ctx.moveTo(point.x, point.y);
+        } else {
+            ctx.lineTo(point.x, point.y);
+        }
+    });
+
+    ctx.stroke();
+
+    points.forEach((point, index) => {
+
+        ctx.fillStyle = "#579bff";
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#aaa";
+        ctx.textAlign = "center";
+        ctx.fillText(
+            "G" + (games.length - recentGames.length + index + 1),
+            point.x,
+            height - 10
+        );
+
+    });
+
+}
+
+window.addEventListener("resize", drawChart);
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>

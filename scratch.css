@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+.navbar .nav-logo {
+    width: 170px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: screen;
+    filter: contrast(1.5);
+}
+
+.navbar-brand {
+    padding: 0;
+    margin: 0;
+}
+
+.navbar {
+    background-color: #000 !important;
+    padding: 8px 0 !important;
+}
+
+html,
+body {
+    background-color: #090909;
+    overflow-x: hidden;
+}
+body {
+    margin: 0;
+    background-color: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: black;
+    padding: 10px 12%;
+}
+
+.navigation img {
+    width: 150px;
+    mix-blend-mode: screen;
+    filter: contrast(1.5);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: #0055ff;
+}
+
+.lab-hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    background-image:
+        linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.25)),
+        url("../images/hero.jpeg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    padding: 60px 12%;
+}
+
+.eyebrow {
+    color: #579bff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(55px, 8vw, 110px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    margin: 25px 0;
+}
+
+h1 span {
+    color: #0055ff;
+}
+
+h2 {
+    font-size: 40px;
+    font-style: italic;
+}
+
+p {
+    color: #bbbbbb;
+    line-height: 1.8;
+}
+
+.button {
+    display: inline-block;
+    background-color: #0055ff;
+    color: white;
+    text-decoration: none;
+    padding: 18px 25px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.button:hover {
+    background-color: #0044cc;
+}
+
+.content {
+    padding: 70px 12%;
+    border-bottom: 1px solid #292929;
+}
+
+ol {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+ol > li {
+    margin-bottom: 30px;
+}
+
+ul {
+    color: #bbbbbb;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 2;
+}
+
+.footer {
+    background-color: black;
+    padding: 30px;
+    text-align: center;
+}
+
+.footer a {
+    color: #579bff;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+}
+
+h1 {
+    font-size: clamp(60px, 9vw, 125px);
+}
+
+h2 {
+    font-size: 52px;
+}
+
+.navigation {
+    padding: 0 12%;
+}
+
+.navigation img {
+    width: 140px;
+}
+
+.nav-links a {
+    letter-spacing: 1px;
+}
+#fundamentals ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 0;
+    list-style: none;
+    counter-reset: fundamentals;
+}
+
+#fundamentals ol > li {
+    counter-increment: fundamentals;
+    background: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #0055ff;
+    padding: 30px;
+    margin: 0;
+    font-size: 22px;
+}
+
+#fundamentals ol > li::before {
+    content: "0" counter(fundamentals);
+    display: block;
+    color: #579bff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+#fundamentals ul {
+    padding-left: 18px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+    #fundamentals ol {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        padding-bottom: 15px;
+    }
+}
+#film-room {
+    background: #121212;
+    padding: 90px 20px;
+    border-top: 1px solid #292929;
+}
+
+.film-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.film-label {
+    color: #579bff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.video-wrapper {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    aspect-ratio: 16 / 9;
+    border-top: 3px solid #0055ff;
+    background: #181818;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* FILM ROOM */
+
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.film-card {
+    background: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #0055ff;
+    overflow: hidden;
+}
+
+.film-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.film-video iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.film-info {
+    padding: 25px;
+}
+
+.film-info span {
+    color: #579bff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.film-info h3 {
+    font-size: 30px;
+    color: white;
+    margin: 12px 0;
+}
+
+.film-info a {
+    color: #579bff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.film-info a:hover {
+    color: white;
+}
+
+@media (max-width: 900px) {
+    .film-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LACROSSE INTELLIGENCE */
+
+#lacrosse-intelligence {
+    background: #0b0b0b;
+    padding: 100px 0;
+    border-top: 1px solid #252525;
+    border-bottom: 1px solid #252525;
+}
+
+.intelligence-container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.intelligence-container h2 {
+    color: white;
+    font-size: 48px;
+    margin: 25px 0;
+}
+
+.intelligence-description {
+    color: #aaaaaa;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 40px;
+}
+
+.tableau-frame {
+    background: #181818;
+    border: 1px solid #292929;
+    border-top: 3px solid #0055ff;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tableau-credit {
+    color: #777777;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .intelligence-container h2 {
+        font-size: 34px;
+    }
+
+    .tableau-frame {
+        padding: 5px;
+    }
+}
